@@ -7,7 +7,7 @@ BUILD=build
 
 all: main
 
-main: $(SRC)/main.c
+main: $(SRC)/main.cpp
 	$(CXX) $(CXXFLAGS) -o $(BUILD)/$@ $^
 
 clean:
