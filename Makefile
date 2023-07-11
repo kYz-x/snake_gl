@@ -1,5 +1,5 @@
 CXX=g++
-CXXFLAGS=-Wall -O2 -g
+CXXFLAGS=-Wall -O0 -g 
 SRC=src
 BUILD=build
 
@@ -7,8 +7,11 @@ BUILD=build
 
 all: main
 
-main: $(SRC)/main.cpp
+main: $(SRC)/main.cpp $(BUILD)/Snake.o $(BUILD)/Grid.o
 	$(CXX) $(CXXFLAGS) -o $(BUILD)/$@ $^
+
+$(BUILD)/%.o: $(SRC)/%.cpp
+	$(CXX) $(CXXFLAGS) -c -o $@ $^
 
 clean:
 	rm -rf $(BUILD)/*
