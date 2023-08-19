@@ -10,7 +10,8 @@ project(snake_gl VERSION 1.0)
 
 # Adding External Libraries
 find_package(SDL2 REQUIRED)
-include_directories(${SDL2_INCLUDE_DIRS})
+find_package(GTEST CONFIG REQUIRED)
+include_directories(${SDL2_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR}/include)
 
 # Ceating Executable
 add_executable(main ${PROJECT_SOURCE_DIR}/src/main.cpp

@@ -2,7 +2,9 @@
 project('snake_gl', 'cpp', version : '1.0.0', license : 'MIT', default_options : ['cpp_std=c++11'])
 
 # Declaring Dependencies
-deps = dependency('sdl2')
+sdl2  = dependency('sdl2')
+gtest = dependency('gtest') 
+deps = [sdl2, gtest]
 
 # Declaring Include Folder
 inc_dir = include_directories('include')
