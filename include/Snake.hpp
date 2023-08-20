@@ -61,6 +61,13 @@ class Snake {
     std::pair<int,int> getHead();     
 
     /**
+     * @brief Get the body coordinates of the Snake
+     *
+     * @return Return a list of pair<int,int> coordinates of the Snake's body parts
+     */    
+    std::list<std::pair<int,int>> getBody(); 
+
+    /**
      * @brief Advance the snake's body 
      *
      * Update the coordinates of the snake's body parts by

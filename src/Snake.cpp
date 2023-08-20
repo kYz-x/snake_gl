@@ -43,6 +43,11 @@ std::pair<int,int> Snake::getHead()
   return body.front();
 }
 
+std::list<std::pair<int,int>> Snake::getBody()
+{
+  return body;
+} 
+
 void Snake::grow(Dir dir)
 {
   auto tail = body.back();    // saving the tail 
