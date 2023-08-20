@@ -1,44 +1,51 @@
-#include <utility>
 #include "Grid.hpp"
-#include "Snake.hpp"
 
-Grid::Grid(int siz, Snake* s) : SIZE(siz)
+Grid::Grid(int size, Snake* s, int seed) : SIZE(size)
 {
-  /* TODO */
+  if (seed == 0)         // if no seed was specifally chosen
+    srand(time(0));      // use "true" random generation
+  else
+    srand(seed);         // otherwise use the seed that was specified
+
+  // placing the apple at a random position
+  apple = std::make_pair((rand()+1)%(SIZE-1), (rand()+1)%(SIZE-1));
+
+  snake = s;             // save a reference to the Snake inside the Grid
 }
     
 void Grid::display()
 {
-  /* TODO */
-  return;
-}   
+  /* Initializing the grid display with empty spaces ('.') */
+  std::vector<std::vector<char>> grid = {{'.'}};
+  
+  /* Adding the snake body parts at the specified location ('#') */
+  for(auto it : snake->getBody())
+  {
+    grid[it.first][it.second] = '#';
+  }
 
-void Grid::putApple()
-{
-  /* TODO */
-  return;
-}
+  /* Add the apple ('*') */
+  grid[getApple().first][getApple().second] = '*';
+
+  /* Finally, print the ASCII array on the standard output */
+  for(auto it_i : grid)
+    for(auto it_j: it_i)
+      std::cout << it_j << ' ';
+}   
 
 void Grid::eatApple()
 {
-  /* TODO */
-  return;
+  /* eaten apple is replaced by a new apple */
+  apple = std::make_pair((rand()+1)%(SIZE-1), (rand()+1)%(SIZE-1)); 
 }
 
-bool Grid::hasApple()
+const int Grid::getSize()
 {
-  /* TODO */
-  return false;
+  return SIZE;
 }
 
 std::pair<int,int> Grid::getApple()
 {
-  /* TODO */
-  return std::make_pair(0,0);
+  return apple;
 }
 
-bool Grid::isWall(int x, int y)
-{
-  /* TODO */
-  return false;
-}

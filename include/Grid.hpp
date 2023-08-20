@@ -2,6 +2,11 @@
 #define __GRID_H__
 
 #include <utility>
+#include <vector>
+#include <iterator>
+#include <cstdlib>
+#include <time.h>
+#include <iostream>
 #include "Snake.hpp"
 
 /**
@@ -24,24 +29,20 @@ class Grid
     std::pair<int,int> apple;
     
     /**
-     * @breif Grid array
-     */
-    int** grid;
-    
-    /**
      * @breif Pointer to the Snake on the Grid
      */
-    Snake* s;
+    Snake* snake;
     
   public:
 
     /**
      * @brief Class Constructor
      * 
-     * @param[in] siz Size of the Grid
+     * @param[in] size Size of the Grid
      * @param[in] s Pointer of the Snake to be placed on the Grid 
+     * @param[in] seed Seed for the RNG used for the apple's position
      */
-    Grid(int siz, Snake* s);
+    Grid(int size, Snake* s, int seed = 0);
     
     /**
      * @brief Display the Grid 
@@ -50,37 +51,24 @@ class Grid
     void display();
     
     /**
-     * @brief Put an apple on the Grid in a random square
-     *
-     */
-    void putApple();
-    
-    /**
-     * @brief Remove the apple of the Grid
+     * @brief Remove the apple of the Grid and place a new one
      *
      */
     void eatApple();
-   
-    /**
-     * @brief Verify if an apple is present on the Grid
-     *
-     * @return Returns true if there is an apple on the Grid
-     */
-    bool hasApple();
- 
+
     /**
      * @brief Get the apple coodinates on the Grid
      *
      * @return Returns a pair<int,int> coordinates of the apple position
      */
     std::pair<int,int> getApple();
- 
+
     /**
-     * @brief Give the information if the square (x,y) is at the border of the Grid
+     * @brief Get the size of the Grid
      *
-     * @return Returns true if the square is at the border of the Grid
+     * @return Returns the size of the Grid
      */
-    bool isWall(int x, int y);
+    const int getSize();
 };
 
 #endif
