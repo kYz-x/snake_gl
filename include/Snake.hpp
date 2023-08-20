@@ -1,9 +1,9 @@
 #ifndef __SNAKE_H__
 #define __SNAKE_H__
 
-#include <vector>
+#include <list>
 #include <utility>
-
+#include <iterator>
 
 /**
  * @brief Type definition for cardinal direction
@@ -30,8 +30,8 @@ class Snake {
      * List of all the snake's body parts XY coordinates in
      * the grid of the game.
      */
-    std::vector<std::pair<int,int>> body;
-     
+    std::list<std::pair<int,int>> body;
+
   public:
 
      /**
@@ -45,11 +45,13 @@ class Snake {
 
     /**
      * @brief Grow the body of the snake
-     *
+     * 
      * Used to grow the body of the snake by one pixel. 
      * The new body part is added at the head of the snake.
+     * 
+     * @param dir Direction of the growing part relative to the head
      */
-    void grow();
+    void grow(Dir d);
     
     /**
      * @brief Get the head coordinates of the Snake
@@ -77,10 +79,11 @@ class Snake {
      * before continuing to the next frame. If it is dead,
      * then the game is over.
      *
+     * @param size_max Max size of the Grid
+     * 
      * @return Returns true if the Snake is alive
-     *
      */
-    bool isAlive();
+    bool isAlive(const int size_max);
 };
 
 #endif
