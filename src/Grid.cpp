@@ -16,7 +16,7 @@ Grid::Grid(int size, Snake* s, int seed) : SIZE(size)
 void Grid::display()
 {
   /* Initializing the grid display with empty spaces ('.') */
-  std::vector<std::vector<char>> grid = {{'.'}};
+  std::vector<std::vector<char>> grid(SIZE, std::vector<char>(SIZE, '.'));
   
   /* Adding the snake body parts at the specified location ('#') */
   for(auto it : snake->getBody())
@@ -29,14 +29,34 @@ void Grid::display()
 
   /* Finally, print the ASCII array on the standard output */
   for(auto it_i : grid)
+  {
     for(auto it_j: it_i)
       std::cout << it_j << ' ';
+
+    std::cout << std::endl;
+  }
 }   
 
 void Grid::eatApple()
 {
+  int x, y; 
+  bool repeat;
+
+  do
+  {
+    repeat = false;                  // init value
+
+    x = (rand()+1)%(SIZE-1);         // drawing next apple's position
+    y = (rand()+1)%(SIZE-1);
+
+    for (auto p : snake->getBody())  // if a body part is already at the new apple location
+      if(p == std::make_pair(x,y))
+        repeat = true;               // repeat the process until the location is free
+
+  } while (repeat);
+
   /* eaten apple is replaced by a new apple */
-  apple = std::make_pair((rand()+1)%(SIZE-1), (rand()+1)%(SIZE-1)); 
+  apple = std::make_pair(x, y); 
 }
 
 const int Grid::getSize()

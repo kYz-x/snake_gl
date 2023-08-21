@@ -4,43 +4,29 @@
 Snake::Snake(int size)
 {
   // Creating a 2 squares snake at the middle of the Grid 
-  body = {std::make_pair(size/2,(size/2)-1), std::make_pair(size/2, size/2)};
+  body = {std::make_pair(size/2, size/2), std::make_pair(size/2, (size/2)+1)};
 }
 
 void Snake::advance(Dir d)
 { 
-  // getting the tail's cardinal location
-  int x = getHead().first;
-  int y = getHead().second;
-  
-  // taking into account the direction of the moving part
-  switch(d) 
-  {
-    case gleft:
-      x--;
-      break;
-    case gright:
-      x++;
-      break;
-    case gup:
-      y--;
-      break;
-    case gdown:
-      y++;
-      break;
+  auto [x, y] = getHead();                          // getting the head's cardinal location
+  auto [x2, y2] = *(std::next(getBody().begin()));  // getting the "neck"'s cardinal location (2nd item)
+
+  switch(d)                                         // taking into account the direction of the moving part
+  {                                                 // if the direction is trying to going backward, move forward instead to keep the snake moving 
+    case gleft : ((x-1 != x2) ? x-- : x++); break;
+    case gright: ((x+1 != x2) ? x++ : x--); break;
+    case gup   : ((y-1 != y2) ? y-- : y++); break;
+    case gdown : ((y+1 != y2) ? y++ : y--); break;
   }
 
-  // removing the tail part 
-  body.pop_back();
-
-  // inserting the advancing part at the front to be the new head
-  body.push_front(std::make_pair(x,y));
+  body.pop_back();                             // removing the tail part 
+  body.push_front(std::make_pair(x,y));        // inserting the advancing part at the front to be the new head
 }
 
 std::pair<int,int> Snake::getHead()
 {
-  // head of the snake is at the front of the list
-  return body.front();
+  return body.front();       // head of the snake is at the front of the list
 }
 
 std::list<std::pair<int,int>> Snake::getBody()
