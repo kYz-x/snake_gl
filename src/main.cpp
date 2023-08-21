@@ -1,13 +1,16 @@
 #include <iostream>
-#include "Snake.hpp"
-#include "Grid.hpp"
+#include "SnakeGame.hpp"
 
 using namespace std;
 
 /************* TODO ***************/
 int main(int argc, char* argv[])
 {
-  const int SIZE = 64;   // Size of the square of the grid 
+  SnakeGame sg(64,1);
+
+  sg.run();
+
+/* const int SIZE = 64;   // Size of the square of the grid 
   Dir  dir;  
 
   Snake* s = new Snake(SIZE);
@@ -21,14 +24,15 @@ int main(int argc, char* argv[])
     dir = gleft; // SnakeGame::getInput();
     s->advance(dir);
     
-    if (s->getHead() == g->getApple())
-    {
+    if (s->getHead() == g->getApple()) {
       g->eatApple();
-      s->grow();
+      s->grow(dir);
+    } else {
+      s->advance(dir);
     }
 
     g->display();
-  } 
+  } */
 
   return 0;
 }
