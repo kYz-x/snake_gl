@@ -69,3 +69,7 @@ std::pair<int,int> Grid::getApple()
   return apple;
 }
 
+Snake* Grid::getSnake() 
+{
+  return snake;
+}

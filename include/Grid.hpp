@@ -69,6 +69,13 @@ class Grid
      * @return Returns the size of the Grid
      */
     const int getSize();
+ 
+    /**
+     * @brief Get the Snake in the Grid
+     *
+     * @return Returns a pointer of the Snake inside the Grid
+     */
+    Snake* getSnake();
 };
 
 #endif
