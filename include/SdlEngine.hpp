@@ -4,24 +4,28 @@
 #include "Engine.hpp"
 #include <SDL2/SDL.h>
 
+#define PIXEL_SIZE 10
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 640
+
 /** 
- * @brief 
+ * @brief Class instanciating the SDL2 Multimedia Library
  */
 class SdlEngine : public Engine {
   private:
 
     /**
-     * @brief 
+     * @brief Graphical Window
      */
     SDL_Window   *window  ;
 
     /**
-     * @brief 
+     * @brief Renderer associated with the window
      */
     SDL_Renderer *renderer;
 
     /**
-     * @brief 
+     * @brief User input event
      */
     SDL_Event     event   ;
 
@@ -35,22 +39,22 @@ class SdlEngine : public Engine {
     /**
      * @brief Same as Engine Class
      */
-    void init();
+    void init() override;
 
     /**
      * @brief Same as Engine Class
      */
-    void quit();
+    void quit() override;
 
     /**
      * @brief Same as Engine Class
      */
-    void display();
+    void display() override;
 
     /**
      * @brief Same as Engine Class
      */
-    void getInput();
+    void getInput(Dir& d, bool& quit) override;
 };
 
 #endif

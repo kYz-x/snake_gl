@@ -45,7 +45,7 @@ class Engine {
     /**
      * @brief Listen for the user input
      */
-    virtual void getInput() = 0;
+    virtual void getInput(Dir& d, bool& quit) = 0;
 };
 
 #endif
