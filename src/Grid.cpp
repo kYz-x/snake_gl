@@ -28,10 +28,10 @@ void Grid::display()
   grid[getApple().first][getApple().second] = '*';
 
   /* Finally, print the ASCII array on the standard output */
-  for(auto it_i : grid)
+  for(int i = 0; i < grid.size(); i++)
   {
-    for(auto it_j: it_i)
-      std::cout << it_j << ' ';
+    for(int j = 0; j < grid.size(); j++)
+      std::cout << grid[j][i] << ' ';
 
     std::cout << std::endl;
   }
