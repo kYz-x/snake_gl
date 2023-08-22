@@ -60,3 +60,29 @@ bool Snake::isAlive(const int size_max)
   
   return true;                                                    // if all checks are OK, the snake is alive
 }
+
+
+bool Snake::isEatingApple(Dir d, std::pair<int,int> apple)
+{
+  bool eat;
+  auto head = getHead();
+
+  // Depending on direction, check equality of the head's next coordinate with the apple's coordinate
+  switch(d)
+  {
+    case gup:
+      eat = (apple == std::make_pair(head.first,head.second-1));
+      break;
+    case gdown:
+      eat = (apple == std::make_pair(head.first,head.second+1));
+      break;
+    case gright:
+      eat = (apple == std::make_pair(head.first+1,head.second));
+      break;
+    case gleft:  
+      eat = (apple == std::make_pair(head.first-1,head.second));
+      break;
+  }
+
+  return eat;
+}

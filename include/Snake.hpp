@@ -91,6 +91,19 @@ class Snake {
      * @return Returns true if the Snake is alive
      */
     bool isAlive(const int size_max);
+
+    /**
+     * @brief Verify if the Snake will eat the apple
+     *
+     * Method used to see if the Snake will eat apple on
+     * the next turn after taking direction d
+     * 
+     * @param d Direction taken by the Snake next turn 
+     * @param apple Apple's position on the Grid (x,y)
+     * 
+     * @return Returns true if the Snake will eat the apple
+     */
+    bool isEatingApple(Dir d, std::pair<int,int> apple);
 };
 
 #endif
